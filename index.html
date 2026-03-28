@@ -1,0 +1,857 @@
+
+Copy
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ginger Turtle Apps — Chrome Extensions for Power Users</title>
+  <meta name="description" content="Premium Chrome extensions built for developers and power users. Clean tools, honest pricing, no subscriptions to forget about." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #0e0e0f;
+      --bg2: #141416;
+      --bg3: #1a1a1d;
+      --border: rgba(255,255,255,0.07);
+      --ginger: #e8820c;
+      --ginger-light: #f59e3f;
+      --ginger-dim: rgba(232,130,12,0.12);
+      --text: #f0ede8;
+      --text-muted: #888580;
+      --text-dim: #555250;
+      --green: #4ade80;
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+ 
+    /* ── NOISE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(14,14,15,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+ 
+    .nav-logo .turtle {
+      font-size: 26px;
+      animation: turtle-bob 3s ease-in-out infinite;
+    }
+ 
+    @keyframes turtle-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+ 
+    .nav-logo .wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+ 
+    .nav-logo .wordmark span {
+      color: var(--ginger);
+    }
+ 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+ 
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+ 
+    .nav-links a:hover { color: var(--text); }
+ 
+    .nav-cta {
+      background: var(--ginger) !important;
+      color: #0e0e0f !important;
+      padding: 8px 18px !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      font-size: 13px !important;
+      transition: background 0.2s !important;
+    }
+ 
+    .nav-cta:hover { background: var(--ginger-light) !important; color: #0e0e0f !important; }
+ 
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 24px 80px;
+      overflow: hidden;
+    }
+ 
+    .hero-glow {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(232,130,12,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+ 
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 80%);
+      pointer-events: none;
+    }
+ 
+    .hero-inner {
+      position: relative;
+      max-width: 760px;
+    }
+ 
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ginger-dim);
+      border: 1px solid rgba(232,130,12,0.25);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ginger-light);
+      margin-bottom: 28px;
+      animation: fade-up 0.6s ease both;
+    }
+ 
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ginger);
+      box-shadow: 0 0 8px var(--ginger);
+    }
+ 
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      animation: fade-up 0.6s 0.1s ease both;
+    }
+ 
+    .hero h1 em {
+      font-style: normal;
+      color: var(--ginger);
+    }
+ 
+    .hero p {
+      font-size: 19px;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+      animation: fade-up 0.6s 0.2s ease both;
+    }
+ 
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      animation: fade-up 0.6s 0.3s ease both;
+    }
+ 
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+ 
+    .btn-primary {
+      background: var(--ginger);
+      color: #0e0e0f;
+    }
+ 
+    .btn-primary:hover {
+      background: var(--ginger-light);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(232,130,12,0.3);
+    }
+ 
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+ 
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.04);
+    }
+ 
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      animation: fade-up 0.6s 0.4s ease both;
+    }
+ 
+    .stat-item {
+      text-align: center;
+    }
+ 
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--text);
+    }
+ 
+    .stat-num span {
+      color: var(--ginger);
+    }
+ 
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+ 
+    /* ── EXTENSIONS GRID ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+ 
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ginger);
+      margin-bottom: 12px;
+    }
+ 
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+ 
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 17px;
+      font-weight: 300;
+      max-width: 500px;
+      margin-bottom: 60px;
+    }
+ 
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+ 
+    .ext-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .ext-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 200px 120px at var(--mx, 50%) var(--my, -20%), rgba(232,130,12,0.06), transparent);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+ 
+    .ext-card:hover::before { opacity: 1; }
+ 
+    .ext-card:hover {
+      border-color: rgba(232,130,12,0.25);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+    }
+ 
+    .ext-card.featured {
+      border-color: rgba(232,130,12,0.3);
+      background: linear-gradient(135deg, var(--bg2), rgba(232,130,12,0.04));
+    }
+ 
+    .ext-card.featured::after {
+      content: 'Popular';
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--ginger);
+      color: #0e0e0f;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+ 
+    .ext-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+ 
+    .ext-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+ 
+    .ext-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+ 
+    .ext-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+ 
+    .ext-price .amount {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--ginger);
+    }
+ 
+    .ext-price .period {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: block;
+    }
+ 
+    .free-badge {
+      display: inline-block;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid rgba(74,222,128,0.2);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 100px;
+      margin-top: 4px;
+    }
+ 
+    .ext-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+ 
+    .ext-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+ 
+    .ext-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+ 
+    .ext-features li::before {
+      content: '✓';
+      color: var(--ginger);
+      font-weight: 700;
+      font-size: 12px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+ 
+    .ext-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+ 
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13px;
+      border-radius: 8px;
+      flex: 1;
+      justify-content: center;
+    }
+ 
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+ 
+    .btn-outline:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.2);
+    }
+ 
+    /* ── WHY SECTION ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 0;
+    }
+ 
+    .why-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+ 
+    .why-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+ 
+    .why-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+ 
+    .why-text {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+ 
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 48px 48px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+ 
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+ 
+    .footer-logo .wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+ 
+    .footer-logo .wordmark span { color: var(--ginger); }
+ 
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+ 
+    .footer-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+ 
+    .footer-links a:hover { color: var(--text-muted); }
+ 
+    .footer-copy {
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+ 
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+ 
+    /* ── ANIMATIONS ── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+ 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 120px 20px 60px; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .section { padding: 72px 20px; }
+      footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <span class="turtle">🐢</span>
+      <span class="wordmark"><span>Ginger</span> Turtle Apps</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#extensions">Extensions</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="/cdn-cgi/l/email-protection#4939283c25673b2c2727203a26277870717a092e24282025672a2624">Contact</a></li>
+      <li><a href="#extensions" class="nav-cta">Browse Extensions →</a></li>
+    </ul>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">Chrome Extensions for Developers &amp; Power Users</div>
+      <h1>Tools that get out<br>of your <em>way</em></h1>
+      <p>Premium Chrome extensions built by a developer, for developers. Clean code, honest pricing, no dark patterns.</p>
+      <div class="hero-actions">
+        <a href="#extensions" class="btn btn-primary">Browse Extensions ↓</a>
+        <a href="https://chromewebstore.google.com" class="btn btn-ghost" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">4<span>+</span></div>
+          <div class="stat-label">Extensions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num"><span>£</span>4.99</div>
+          <div class="stat-label">Starting price / year</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Free tier included</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">0<span>px</span></div>
+          <div class="stat-label">Bloat</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <div class="divider"></div>
+ 
+  <!-- EXTENSIONS -->
+  <section class="section" id="extensions">
+    <div class="section-label">The Collection</div>
+    <h2 class="section-title reveal">Five tools. One philosophy.</h2>
+    <p class="section-sub reveal">Every extension has a free tier that's actually useful. Pro unlocks the features worth paying for.</p>
+ 
+    <div class="ext-grid">
+ 
+      <!-- BC Client Navigator -->
+      <div class="ext-card featured reveal">
+        <div class="ext-icon" style="background: rgba(232,130,12,0.12);">🧭</div>
+        <div class="ext-header">
+          <div class="ext-name">BC Client Navigator</div>
+          <div class="ext-price">
+            <span class="amount">£9.99</span>
+            <span class="period">per year</span>
+            <span class="free-badge">Free tier</span>
+          </div>
+        </div>
+        <p class="ext-desc">Navigate Business Central environments faster. Jump between clients, look up page IDs, and manage your BC workspace without the tab chaos.</p>
+        <ul class="ext-features">
+          <li>Collapsible recent tabs by environment</li>
+          <li>Instant page ID lookup (3,000+ pages)</li>
+          <li>Custom items &amp; environment labels</li>
+          <li>Quick external URL linking</li>
+        </ul>
+        <div class="ext-actions">
+          <a href="https://chromewebstore.google.com/detail/bc-client-navigator/ipofepoolgajdfpkoellipioalgmgflk" target="_blank" class="btn btn-primary btn-sm">Install Free →</a>
+          <a href="https://gingerturtle.lemonsqueezy.com/checkout/buy/9ab7c9cd-fb6c-4e7f-b65f-49bce66516c9" target="_blank" class="btn btn-outline btn-sm">Get Pro</a>
+        </div>
+      </div>
+ 
+      <!-- BC Error Lens -->
+      <div class="ext-card reveal">
+        <div class="ext-icon" style="background: rgba(239,68,68,0.1);">🔍</div>
+        <div class="ext-header">
+          <div class="ext-name">BC Error Lens</div>
+          <div class="ext-price">
+            <span class="amount">£5.99</span>
+            <span class="period">per year</span>
+            <span class="free-badge">Free tier</span>
+          </div>
+        </div>
+        <p class="ext-desc">Diagnose Business Central API errors instantly. Human-readable error messages, inline in your browser — no more digging through network logs.</p>
+        <ul class="ext-features">
+          <li>Real-time BC API error interception</li>
+          <li>Toast notifications with clear descriptions</li>
+          <li>Error history monitor tab</li>
+          <li>Copy-ready error details</li>
+        </ul>
+        <div class="ext-actions">
+          <a href="https://chromewebstore.google.com" target="_blank" class="btn btn-primary btn-sm">Install Free →</a>
+          <a href="https://gingerturtle.lemonsqueezy.com/checkout/buy/a89c0f26-0694-4057-9b1d-ae90b356c274" target="_blank" class="btn btn-outline btn-sm">Get Pro</a>
+        </div>
+      </div>
+ 
+      <!-- Font Finder Pro -->
+      <div class="ext-card reveal">
+        <div class="ext-icon" style="background: rgba(34,197,94,0.1);">🔤</div>
+        <div class="ext-header">
+          <div class="ext-name">Font Finder Pro</div>
+          <div class="ext-price">
+            <span class="amount">£5.99</span>
+            <span class="period">per year</span>
+            <span class="free-badge">Free tier</span>
+          </div>
+        </div>
+        <p class="ext-desc">Identify any font on any page instantly. Click an element, get the font name, weight, size, and line-height — ready to copy straight into your project.</p>
+        <ul class="ext-features">
+          <li>One-click font inspection</li>
+          <li>Full typography stack details</li>
+          <li>Copy CSS snippets instantly</li>
+          <li>Google Fonts direct link lookup</li>
+        </ul>
+        <div class="ext-actions">
+          <a href="https://chromewebstore.google.com/search/Font%20Finder%20Pro%20Ginger%20Turtle" target="_blank" class="btn btn-primary btn-sm">Install Free →</a>
+          <a href="https://gingerturtle.lemonsqueezy.com/checkout/buy/11b16c09-9976-42af-91cd-59b7b0e449ca" target="_blank" class="btn btn-outline btn-sm">Get Pro</a>
+        </div>
+      </div>
+ 
+      <!-- MockFast -->
+      <div class="ext-card reveal">
+        <div class="ext-icon" style="background: rgba(14,165,233,0.1);">⚡</div>
+        <div class="ext-header">
+          <div class="ext-name">MockFast</div>
+          <div class="ext-price">
+            <span class="amount">£5.99</span>
+            <span class="period">per year</span>
+            <span class="free-badge">Free tier</span>
+          </div>
+        </div>
+        <p class="ext-desc">Intercept, mock, and modify API requests without touching a line of backend code. The fastest way to test UI states against any API response.</p>
+        <ul class="ext-features">
+          <li>Intercept any XHR or Fetch request</li>
+          <li>Custom JSON response editor</li>
+          <li>Status code &amp; delay simulation</li>
+          <li>Rule sets with import/export</li>
+        </ul>
+        <div class="ext-actions">
+          <a href="https://chromewebstore.google.com/search/MockFast%20Ginger%20Turtle" target="_blank" class="btn btn-primary btn-sm">Install Free →</a>
+          <a href="https://gingerturtle.lemonsqueezy.com/checkout/buy/d26a432c-c6af-4bff-8b65-3e891ca29eab" target="_blank" class="btn btn-outline btn-sm">Get Pro</a>
+        </div>
+      </div>
+ 
+      <!-- Histori - Coming Soon -->
+      <div class="ext-card reveal" style="opacity: 0.7;">
+        <div class="ext-icon" style="background: rgba(139,92,246,0.1);">📊</div>
+        <div class="ext-header">
+          <div class="ext-name">Histori</div>
+          <div class="ext-price">
+            <span class="amount">£4.99</span>
+            <span class="period">per year</span>
+            <span style="display:inline-block; background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3); color: #a78bfa; font-size:11px; font-weight:600; padding: 2px 8px; border-radius:100px; margin-top:4px;">Coming Soon</span>
+          </div>
+        </div>
+        <p class="ext-desc">Your browsing history, finally visualised. Heatmaps, domain analytics, session grouping, and powerful export — all 100% local. Nothing leaves your browser.</p>
+        <ul class="ext-features">
+          <li>Full-year heatmap calendar view</li>
+          <li>Domain &amp; hourly analytics</li>
+          <li>Session grouping algorithm</li>
+          <li>Export to CSV, JSON, or XLSX</li>
+        </ul>
+        <div class="ext-actions">
+          <a href="/cdn-cgi/l/email-protection#6d1d0c1801431f080303041e02035c54555e2d0a000c0401430e0200521e180f07080e195025041e19021f04485f5d280c1f0114485f5d2c0e0e081e1e" class="btn btn-outline btn-sm" style="flex:1; justify-content:center;">Notify me on launch</a>
+        </div>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <div class="divider"></div>
+ 
+  <!-- WHY SECTION -->
+  <section class="section" id="why">
+    <div class="section-label">The Philosophy</div>
+    <h2 class="section-title reveal">Built differently.</h2>
+    <p class="section-sub reveal">I'm a solo developer who got tired of bloated extensions with dark patterns. So I built my own.</p>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🎯</div>
+        <div class="why-title">Focused, not bloated</div>
+        <p class="why-text">Every extension does one thing well. No upsells inside the UI, no pop-ups begging for reviews, no permissions beyond what's needed.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🔒</div>
+        <div class="why-title">Privacy first</div>
+        <p class="why-text">Your data stays in your browser. No analytics, no tracking pixels, no third-party SDKs phoning home. Licence validation is the only external call — and only if you buy Pro.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💷</div>
+        <div class="why-title">Honest pricing</div>
+        <p class="why-text">Annual subscriptions at prices you won't forget to cancel. Every extension has a free tier that's genuinely useful on its own — no crippled demos.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🛠️</div>
+        <div class="why-title">Built by a developer</div>
+        <p class="why-text">I'm Paul — a Business Central consultant by day and extension builder by night. I use these tools daily. If something's broken, I care.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">
+      <span style="font-size:20px">🐢</span>
+      <span class="wordmark"><span>Ginger</span> Turtle Apps</span>
+    </a>
+    <ul class="footer-links">
+      <li><a href="#extensions">Extensions</a></li>
+      <li><a href="/cdn-cgi/l/email-protection#7b0b1a0e1755091e1515120814154a4243483b1c161a121755181416">Contact</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms</a></li>
+    </ul>
+    <span class="footer-copy">© 2025 Ginger Turtle Apps · Made in England 🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+  </footer>
+ 
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Mouse-tracked card glow
+    document.querySelectorAll('.ext-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', x + '%');
+        card.style.setProperty('--my', y + '%');
+      });
+    });
+ 
+    // Scroll reveal
+    const
