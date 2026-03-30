@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Ginger Turtle Apps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0e0e0f; --bg2: #141416; --border: rgba(255,255,255,0.07);
+      --ginger: #e8820c; --text: #f0ede8; --text-muted: #888580; --text-dim: #555250;
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; border-bottom: 1px solid var(--border); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .wordmark { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; color: var(--text); }
+    .wordmark span { color: var(--ginger); }
+    .nav-back { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .nav-back:hover { color: var(--text); }
+    .container { max-width: 720px; margin: 0 auto; padding: 72px 24px 100px; }
+    .page-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--ginger); margin-bottom: 12px; }
+    h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -1px; margin-bottom: 8px; }
+    .updated { color: var(--text-dim); font-size: 14px; margin-bottom: 56px; }
+    h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; margin: 48px 0 14px; color: var(--text); }
+    p { color: var(--text-muted); margin-bottom: 16px; font-weight: 300; }
+    ul { color: var(--text-muted); padding-left: 20px; margin-bottom: 16px; font-weight: 300; }
+    ul li { margin-bottom: 8px; }
+    a { color: var(--ginger); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .highlight-box { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--ginger); border-radius: 8px; padding: 20px 24px; margin: 32px 0; }
+    .highlight-box p { margin: 0; color: var(--text); font-weight: 400; }
+    footer { border-top: 1px solid var(--border); padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { color: var(--text-dim); text-decoration: none; font-size: 13px; }
+    .footer-links a:hover { color: var(--text-muted); }
+    .footer-copy { color: var(--text-dim); font-size: 13px; }
+    @media (max-width: 768px) { nav { padding: 16px 20px; } footer { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+ 
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span style="font-size:24px">🐢</span>
+    <span class="wordmark"><span>Ginger</span> Turtle Apps</span>
+  </a>
+  <a href="index.html" class="nav-back">← Back to store</a>
+</nav>
+ 
+<div class="container">
+  <div class="page-label">Legal</div>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: March 2026</p>
+ 
+  <div class="highlight-box">
+    <p>The short version: Ginger Turtle Apps extensions store all data locally in your browser. We do not collect, transmit, or sell your personal data.</p>
+  </div>
+ 
+  <h2>1. Who We Are</h2>
+  <p>Ginger Turtle Apps is an independent software developer based in England, UK, trading under the name Ginger Turtle Apps. Our products are Chrome browser extensions sold to individual users and businesses via LemonSqueezy.</p>
+  <p>Contact: <a href="mailto:paul.rennison1983@gmail.com">paul.rennison1983@gmail.com</a></p>
+ 
+  <h2>2. Data We Do Not Collect</h2>
+  <p>Our extensions do not collect, store, or transmit:</p>
+  <ul>
+    <li>Browsing history or activity</li>
+    <li>Personal identification information</li>
+    <li>Crash reports or analytics</li>
+    <li>Usage telemetry of any kind</li>
+    <li>Cookies or tracking identifiers</li>
+  </ul>
+  <p>There are no third-party analytics SDKs, advertising networks, or data brokers integrated into any Ginger Turtle Apps extension.</p>
+ 
+  <h2>3. Data Stored Locally</h2>
+  <p>Some extensions store data locally in your browser using Chrome's built-in storage APIs (<code>chrome.storage.local</code> or <code>chrome.storage.sync</code>). This data never leaves your device except where noted below, and includes:</p>
+  <ul>
+    <li>Extension settings and preferences</li>
+    <li>Your licence key (if you have purchased a Pro plan)</li>
+    <li>Any content you create within the extension (e.g. mock rules, saved items)</li>
+  </ul>
+  <p>You can clear this data at any time by uninstalling the extension or clearing your browser's extension storage.</p>
+ 
+  <h2>4. Licence Key Validation</h2>
+  <p>If you purchase a Pro licence, your licence key is validated against the LemonSqueezy API. This involves a network request from your browser to LemonSqueezy's servers containing only your licence key. No other personal data is transmitted. This request occurs on first activation and once per day thereafter.</p>
+  <p>LemonSqueezy's privacy policy applies to any data you provide during checkout: <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">lemonsqueezy.com/privacy</a></p>
+ 
+  <h2>5. Permissions</h2>
+  <p>Each extension requests only the Chrome permissions necessary for its core functionality. A full explanation of the permissions used by each extension is available in the Chrome Web Store listing for that product. We do not request permissions beyond what is strictly required.</p>
+ 
+  <h2>6. Children's Privacy</h2>
+  <p>Our extensions are not directed at children under the age of 13. We do not knowingly collect any information from children.</p>
+ 
+  <h2>7. Changes to This Policy</h2>
+  <p>We may update this policy from time to time. The "Last updated" date at the top of this page will reflect any changes. Continued use of our extensions after any update constitutes acceptance of the revised policy.</p>
+ 
+  <h2>8. Contact</h2>
+  <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:paul.rennison1983@gmail.com">paul.rennison1983@gmail.com</a>.</p>
+</div>
+ 
+<footer>
+  <a href="index.html" class="nav-logo" style="text-decoration:none;">
+    <span style="font-size:18px">🐢</span>
+    <span class="wordmark" style="font-size:14px;color:var(--text-dim)"><span>Ginger</span> Turtle Apps</span>
+  </a>
+  <ul class="footer-links">
+    <li><a href="index.html">Store</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Ginger Turtle Apps</span>
+</footer>
+ 
+</body>
+</html>
+ 
